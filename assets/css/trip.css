@@ -262,3 +262,10 @@ details.more .inner ul li + li { margin-top: 5px; }
 .route li.ln-p::before { border-color: #9686bd; background: #9686bd; }
 .route li.ln-hs::before { border-color: #1f64b1; background: #1f64b1; }
 .route li span b { display: inline; font-size: inherit; }
+
+/* spots list inside a schedule row */
+.spots { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 12px; margin: 12px 0 0; font-size: 14.5px; }
+.spots dt, .spots dd { padding: 8px 0; border-top: 1px solid var(--line); margin: 0; }
+.spots dt { color: var(--ink-3); font-size: 12.5px; font-weight: 600; padding-top: 10px; }
+.spots dd { color: var(--ink-2); line-height: 1.65; }
+.spots dd b { color: var(--ink); font-weight: 600; }
