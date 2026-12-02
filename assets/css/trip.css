@@ -313,3 +313,10 @@ details.more .inner ul li + li { margin-top: 5px; }
 @media (max-width: 520px) { .stops > li { grid-template-columns: 46px minmax(0, 1fr); gap: 14px; } .stops .n { margin-right: 2px; } }
 .ln.m { background: #e5171f; }
 .route li.ln-m::before { border-color: #e5171f; background: #e5171f; }
+.ln.s { background: #e44d93; }
+.ln.t { background: #522886; }
+.ln.nk { background: #0077ce; }
+.route li.ln-s::before { border-color: #e44d93; background: #e44d93; }
+.route li.ln-t::before { border-color: #522886; background: #522886; }
+.route li.ln-nk::before { border-color: #0077ce; background: #0077ce; }
+.route li span .ln { margin: 0 3px 0 2px; }
