@@ -80,24 +80,36 @@
     if (remembered && document.getElementById(remembered)) select(remembered, false);
   });
 
-  /* ---------- filters (food list) ---------- */
-  document.querySelectorAll("[data-filter-group]").forEach(function (group) {
-    var buttons = group.querySelectorAll("[data-filter]");
-    var list = group.nextElementSibling;
-    if (!list) return;
-    var items = list.querySelectorAll("[data-city]");
-    buttons.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var f = b.getAttribute("data-filter");
-        buttons.forEach(function (x) {
-          var on = x === b;
-          x.setAttribute("aria-pressed", on ? "true" : "false");
-          x.setAttribute("aria-selected", on ? "true" : "false");
-        });
-        items.forEach(function (it) { it.hidden = !(f === "all" || it.getAttribute("data-city") === f); });
+  /* ---------- food list: filter by meal slot and by kind ---------- */
+  var food = document.querySelector("[data-food]");
+  if (food) {
+    var state = { slot: "all", tag: "all" };
+    var items = food.querySelectorAll("[data-slots]");
+    var groups = food.querySelectorAll("[data-food-group]");
+    var count = food.querySelector("[data-food-count]");
+    var apply = function () {
+      var shown = 0;
+      items.forEach(function (it) {
+        var okSlot = state.slot === "all" || (" " + it.getAttribute("data-slots") + " ").indexOf(" " + state.slot + " ") >= 0;
+        var okTag = state.tag === "all" || (" " + it.getAttribute("data-tags") + " ").indexOf(" " + state.tag + " ") >= 0;
+        it.hidden = !(okSlot && okTag);
+        if (!it.hidden) shown++;
       });
+      groups.forEach(function (g) { g.hidden = !g.querySelector("[data-slots]:not([hidden])"); });
+      if (count) count.textContent = shown + "곳";
+      food.querySelectorAll("[data-food-filter]").forEach(function (b) {
+        var on = state[b.getAttribute("data-food-filter")] === b.getAttribute("data-value");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    };
+    food.querySelectorAll("[data-food-filter]").forEach(function (b) {
+      b.addEventListener("click", function () { state[b.getAttribute("data-food-filter")] = b.getAttribute("data-value"); apply(); });
     });
-  });
+    document.querySelectorAll("a[data-food-slot]").forEach(function (a) {
+      a.addEventListener("click", function () { state.slot = a.getAttribute("data-food-slot"); state.tag = "all"; apply(); });
+    });
+    apply();
+  }
 
   /* ---------- checklist persistence ---------- */
   var boxes = document.querySelectorAll(".checks input[type=checkbox][data-id]");
