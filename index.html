@@ -5,56 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>mimseokim</title>
   <meta name="description" content="여행 계획과 기록을 모아두는 곳">
-  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23d2492a'/></svg>">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23c2412d'/></svg>">
   <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@500;600&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/assets/css/style.css">
   <style>
-    .home-hero { padding: 72px 0 24px; }
-    .home-hero h1 { font-size: clamp(34px, 7vw, 56px); letter-spacing: -0.035em; }
-    .home-hero h1 span { color: var(--accent); }
-    .home-hero p { color: var(--ink-2); font-size: 18px; margin-top: 10px; }
-    .list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-    .trip { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink); transition: transform .15s, border-color .15s; }
-    .trip:hover { transform: translateY(-2px); border-color: var(--ink-3); color: var(--ink); }
-    .trip .when { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 700; }
-    .trip h3 { margin: 0; font-size: 20px; }
-    .trip p { margin: 0; color: var(--ink-2); font-size: 15px; }
-    .trip .go { margin-top: 6px; font-weight: 600; font-size: 14px; color: var(--indigo); }
-    .section-title { font-size: 14px; font-family: var(--mono); color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; margin: 28px 0 12px; }
+    .intro { padding: 88px 0 56px; border-bottom: 1px solid var(--line); }
+    .intro h1 { font-family: var(--latin); font-weight: 400; font-size: clamp(64px, 14vw, 168px); line-height: .9; letter-spacing: -0.03em; }
+    .intro h1 i { color: var(--accent); }
+    .intro p { font-family: var(--serif); font-size: clamp(19px, 2.4vw, 24px); color: var(--ink-2); margin: 26px 0 0; max-width: 30ch; line-height: 1.55; letter-spacing: -0.02em; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin: 48px 0 20px; }
+    .section-head h2 { font-family: var(--latin); font-weight: 400; font-size: 34px; letter-spacing: -0.01em; }
+    .section-head span { font-size: 13.5px; color: var(--ink-3); }
+    .trips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 40px 24px; }
+    .trip { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); }
+    .trip .cover { overflow: hidden; border-radius: var(--radius); margin-bottom: 12px; background: var(--sunk); }
+    .trip .cover img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s ease; }
+    .trip:hover .cover img { transform: scale(1.03); }
+    .trip .row1 { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .trip h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+    .trip .when { font-size: 14px; color: var(--ink-3); white-space: nowrap; }
+    .trip p { margin: 0; color: var(--ink-3); font-size: 14.5px; line-height: 1.55; }
+    .trip .next { margin-top: 6px; font-size: 14.5px; }
+    .trip .next b { font-weight: 600; }
+    @media (max-width: 640px) { .intro { padding: 56px 0 40px; } }
   </style>
 </head>
 <body data-page="home">
   <header class="topbar">
     <div class="wrap">
-      <a class="brand" href="/">mimseokim<span>.</span></a>
-      <nav class="toc" aria-label="사이트"></nav>
-      <button class="theme-btn" type="button" data-theme-toggle aria-label="테마 전환">☾</button>
+      <a class="brand" href="/">mimseokim</a>
+      <nav class="nav" aria-label="사이트"><a href="#trips">Trips</a></nav>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="테마 전환">다크</button>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="home-hero">
-      <h1>mimseokim<span>.</span></h1>
-      <p>여행 계획이랑 기록을 모아두는 곳.</p>
+    <section class="intro">
+      <h1>Travel <i>notes</i></h1>
+      <p>어디로 가서 무엇을 먹고, 어디서 쉴지. 여행 계획과 기록을 모아두는 곳이에요.</p>
     </section>
 
-    <h2 class="section-title">Trips</h2>
-    <div class="list">
-      <a class="card trip" href="/osaka-2612/">
-        <span class="when">2026.12.21 — 12.23 · 2박 3일</span>
-        <h3>간사이 겨울 여행 <span class="jp muted" style="font-size:14px">関西</span></h3>
-        <p>고베로 들어가서 교토 하루, 오사카에서 먹고 쉬다가 간사이로 나오는 일정. 숙소는 대욕장 있는 곳으로.</p>
-        <div class="chips"><span class="chip red">고베 IN</span><span class="chip">교토</span><span class="chip">오사카</span><span class="chip blue">KIX OUT</span></div>
-        <span class="go">일정 보기 →</span>
+    <div class="section-head" id="trips"><h2>Trips</h2><span>1개의 여행</span></div>
+    <div class="trips">
+      <a class="trip" href="/osaka-2612/">
+        <div class="cover"><img src="/assets/img/kyoto-yasaka-900.jpg" width="900" height="600" alt="교토 야사카도리와 야사카 탑"></div>
+        <div class="row1"><h3>간사이, 겨울의 사흘</h3><span class="when">12.21 – 12.23</span></div>
+        <p>고베 · 교토 · 오사카 · 대욕장 숙소 2박</p>
+        <div class="next"><b>2026년 12월</b> · 계획 중</div>
       </a>
     </div>
   </main>
 
   <footer class="foot">
-    <div class="wrap">© mimseokim · GitHub Pages</div>
+    <div class="wrap"><span>© mimseokim</span><span>표지 사진 Basile Morin, CC BY-SA 4.0</span></div>
   </footer>
   <script src="/assets/js/site.js" defer></script>
 </body>
