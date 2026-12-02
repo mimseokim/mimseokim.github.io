@@ -230,3 +230,9 @@ details.more .inner ul li + li { margin-top: 5px; }
 .sources li { break-inside: avoid; padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--ink-3); }
 .sources a { color: var(--ink-2); }
 .updated { font-size: 13px; color: var(--ink-3); }
+
+/* ---------- stay (booked hotel) ---------- */
+.stay-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; align-items: start; margin-top: 28px; }
+.stay-top .tile { margin-bottom: 0; }
+.stay-top .spec { border-top-color: var(--ink); }
+@media (max-width: 760px) { .stay-top { grid-template-columns: 1fr; gap: 18px; } .stay-top .tile { aspect-ratio: 16 / 9; } }
