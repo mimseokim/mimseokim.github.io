@@ -15,7 +15,13 @@
     if (t) return t;
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
-  function paintBtn() { if (themeBtn) themeBtn.textContent = currentTheme() === "dark" ? "라이트" : "다크"; }
+  function paintBtn() {
+    if (!themeBtn) return;
+    var dark = currentTheme() === "dark";
+    themeBtn.textContent = dark ? "☀" : "☾";
+    themeBtn.setAttribute("aria-label", dark ? "라이트 모드로 전환" : "다크 모드로 전환");
+    themeBtn.title = dark ? "라이트 모드" : "다크 모드";
+  }
   if (themeBtn) {
     paintBtn();
     themeBtn.addEventListener("click", function () {
@@ -115,18 +121,36 @@
   updateProgress();
 
   /* ---------- active section in nav + side index ---------- */
+  /* The current section is the last one whose top has passed a line just below
+     the sticky bar (scroll-padding-top is 72px, so a jumped-to section lands at 72px). */
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav a[href^='#'], .side a[href^='#']"));
-  if (links.length && "IntersectionObserver" in window) {
+  var nav = document.querySelector(".nav");
+  if (links.length) {
     var ids = [];
     links.forEach(function (a) { var id = a.getAttribute("href").slice(1); if (ids.indexOf(id) < 0) ids.push(id); });
     var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
-    var visible = {};
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting; });
-      var current = null;
-      for (var i = 0; i < sections.length; i++) { if (visible[sections[i].id]) { current = sections[i].id; break; } }
-      links.forEach(function (a) { a.classList.toggle("active", !!current && a.getAttribute("href") === "#" + current); });
-    }, { rootMargin: "-64px 0px -55% 0px" });
-    sections.forEach(function (s) { io.observe(s); });
+    var lastId = null, ticking = false;
+    var updateActive = function () {
+      ticking = false;
+      var line = 110, current = null, docTop = function (el) { return el.getBoundingClientRect().top; };
+      var ordered = sections.slice().sort(function (a, b) { return docTop(a) - docTop(b); });
+      ordered.forEach(function (s) { if (docTop(s) <= line) current = s.id; });
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom && ordered.length) current = ordered[ordered.length - 1].id;
+      if (current === lastId) return;
+      lastId = current;
+      links.forEach(function (a) {
+        var on = !!current && a.getAttribute("href") === "#" + current;
+        a.classList.toggle("active", on);
+        if (on && nav && a.parentElement === nav && nav.scrollWidth > nav.clientWidth) {
+          nav.scrollTo({ left: a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+        }
+      });
+    };
+    var onScrollActive = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(updateActive); } };
+    window.addEventListener("scroll", onScrollActive, { passive: true });
+    window.addEventListener("resize", onScrollActive);
+    window.addEventListener("hashchange", function () { setTimeout(updateActive, 50); });
+    updateActive();
   }
 })();

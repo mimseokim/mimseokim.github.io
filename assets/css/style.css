@@ -97,10 +97,11 @@ ul, ol { margin: 0; padding-left: 1.1em; }
 .nav a { flex: none; font-size: 14px; color: var(--ink-2); text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; white-space: nowrap; }
 .nav a:hover, .nav a.active { color: var(--ink); border-bottom-color: var(--ink); }
 .theme-btn {
-  flex: none; border: 0; background: none; color: var(--ink-3); font: inherit; font-size: 13px;
-  cursor: pointer; padding: 4px 0;
+  flex: none; border: 0; background: none; color: var(--ink-2); font-family: var(--sans); font-size: 17px; line-height: 1;
+  width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; padding: 0; border-radius: 999px;
 }
-.theme-btn:hover { color: var(--ink); }
+.theme-btn:hover { color: var(--ink); background: var(--sunk); }
 @media (max-width: 760px) {
   .topbar .wrap { gap: 16px; height: 54px; }
   .nav { gap: 16px; }
