@@ -29,18 +29,22 @@
     .block-head span { font-size: 13.5px; color: var(--ink-3); }
 
     .days { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
-    .days li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 20px; padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+    .days > li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 20px; padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
     .days .d { font-family: var(--latin); font-size: 30px; line-height: 1; letter-spacing: -0.01em; }
     .days .d small { display: block; margin-top: 6px; font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); letter-spacing: .04em; }
     .days h3 { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.35; }
     .days p { margin: 4px 0 0; font-size: 15px; color: var(--ink-2); line-height: 1.6; }
     .days p b { font-weight: 600; color: var(--ink); }
-    .days li.is-today .d { color: var(--accent); }
-    .days li.is-today .d small::after { content: " · 오늘"; color: var(--accent); font-weight: 600; }
+    .days > li.is-today .d { color: var(--accent); }
+    .days > li.is-today .d small::after { content: " · 오늘"; color: var(--accent); font-weight: 600; }
+    .howto { margin: 10px 0 0; padding-left: 1.25em; font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
+    .howto li { margin: 3px 0; padding-left: 2px; }
+    .howto li::marker { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; }
     .checks { margin-top: 0; }
     @media (max-width: 640px) {
       .hero { padding-top: 36px; }
-      .days li { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+      .days > li { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
       .days .d { font-size: 26px; }
       .days h3 { font-size: 19px; }
     }
@@ -78,27 +82,44 @@
         <ol class="days">
           <li data-syd="2026-12-05">
             <div class="d">5<small>토</small></div>
-            <div><h3>타롱가 동물원</h3><p>호텔에 짐 맡기고 Circular Quay에서 <b>F2 페리</b> 12분. 09:30–17:00. 케이블카로 올라가 걸어 내려오기.</p></div>
+            <div><h3>타롱가 동물원</h3><p>호텔에 짐 맡기고 페리로. 09:30–17:00.</p>
+              <ol class="howto">
+                <li>공항 → 호텔: Uber 25–30분, 또는 T8 공항선으로 Town Hall·Museum역. 체크인은 15시라 짐만 맡기기.</li>
+                <li>호텔 앞 QVB 정류장에서 경전철 L2·L3 → Circular Quay, 10분.</li>
+                <li><b>F2</b> Taronga Zoo행 페리 12분. 개찰구에 카드나 폰 태그.</li>
+                <li>선착장 앞 케이블카(Sky Safari)로 꼭대기 입구까지, 걸어 내려오며 보고 같은 선착장에서 복귀.</li>
+              </ol>
+              <div class="links"><a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hilton+Sydney&amp;destination=Taronga+Zoo+Wharf&amp;travelmode=transit" target="_blank" rel="noopener">호텔 → 타롱가 길찾기</a><a class="link-arrow" href="https://experiences.myrealtrip.com/products/4635097" target="_blank" rel="noopener">입장권</a></div></div>
           </li>
           <li data-syd="2026-12-06">
             <div class="d">6<small>일</small></div>
-            <div><h3>포트스테판</h3><p><b>06:50</b> Regis World Square 집합. 돌고래 크루즈, 모래썰매, 와인 시음. 18:30 복귀.</p></div>
+            <div><h3>포트스테판</h3><p><b>06:50</b> Rydges World Square 집합. 돌고래 크루즈, 모래썰매, 와인 시음. 18:30 복귀.</p>
+              <div class="links"><a class="link-arrow" href="https://experiences.myrealtrip.com/products/3441573" target="_blank" rel="noopener">마이리얼트립</a><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Rydges+World+Square+389+Pitt+St+Sydney" target="_blank" rel="noopener">집합 장소</a></div></div>
           </li>
           <li data-syd="2026-12-07">
             <div class="d">7<small>월</small></div>
-            <div><h3>튜토리얼, 왓슨스 베이</h3><p>오후 <b>F9 페리</b> → Gap Park 절벽 → Hornby 등대. <b>18:50</b> Sakana 디너.</p></div>
+            <div><h3>튜토리얼, 왓슨스 베이</h3><p>오후에 페리로 절벽과 등대. <b>18:50</b> Sakana 디너.</p>
+              <ol class="howto">
+                <li>13:30 ICC → Circular Quay, Uber 10분.</li>
+                <li><b>F9</b> Watsons Bay행 페리 20–30분. 출발 시간은 구글 지도로.</li>
+                <li>선착장 → Gap Park 절벽, 도보 5–10분 → Camp Cove 해변 → South Head 산책로로 Hornby 등대, 왕복 1시간.</li>
+                <li>17:15–17:30 페리 복귀 → Uber로 ICC 근처 → 18:50 Sakana.</li>
+              </ol>
+              <div class="links"><a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;origin=ICC+Sydney&amp;destination=Watsons+Bay+Wharf&amp;travelmode=transit" target="_blank" rel="noopener">ICC → 왓슨스 베이 길찾기</a><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Hornby+Lighthouse+Sydney" target="_blank" rel="noopener">Hornby 등대</a></div></div>
           </li>
           <li data-syd="2026-12-08">
             <div class="d">8<small>화</small></div>
-            <div><h3>학회</h3><p><b>09:00</b> 커피챗, <b>10:00–13:00</b> 포스터. 저녁 Together AI 섬 파티, 승인 시. 마지막 배 20:30.</p></div>
+            <div><h3>학회</h3><p><b>09:00</b> 커피챗, <b>10:00–13:00</b> 포스터. 저녁 Together AI 디너 (승인 시).</p></div>
           </li>
           <li data-syd="2026-12-09">
             <div class="d">9<small>수</small></div>
-            <div><h3>맨리</h3><p><b>F1 페리</b> 30분 → 맨리 코브 카약 → North Head 전망대. <b>18:00</b> SIG @ Crown, Private Residences 입구.</p></div>
+            <div><h3>맨리</h3><p><b>F1 페리</b> 30분 → 맨리 코브 카약 → North Head 전망대. <b>18:00</b> SIG @ Crown, Private Residences 입구.</p>
+              <div class="links"><a class="link-arrow" href="https://experiences.myrealtrip.com/products/5840734" target="_blank" rel="noopener">카약 · 마이리얼트립</a><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Fairfax+Lookout+North+Head+Manly" target="_blank" rel="noopener">North Head 전망대</a></div></div>
           </li>
           <li data-syd="2026-12-10">
             <div class="d">10<small>목</small></div>
-            <div><h3>블루마운틴</h3><p>짐 먼저 싸두기. Featherdale, 일몰, 별(그믐). 21–22시 복귀.</p></div>
+            <div><h3>블루마운틴</h3><p>짐 먼저 싸두기. Featherdale, 일몰, 별(그믐). 21–22시 복귀.</p>
+              <div class="links"><a class="link-arrow" href="https://experiences.myrealtrip.com/products/3442344" target="_blank" rel="noopener">마이리얼트립</a><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Rydges+World+Square+389+Pitt+St+Sydney" target="_blank" rel="noopener">집합 장소</a></div></div>
           </li>
           <li data-syd="2026-12-11">
             <div class="d">11<small>금</small></div>
@@ -110,7 +131,6 @@
       <section class="block" id="todo">
         <div class="block-head"><h2>Book</h2><span data-progress-label>0 / 0</span></div>
         <ul class="checks">
-          <li><label><input type="checkbox" data-id="sakana"><span class="txt"><span class="due">12/3까지</span><span class="what">Sakana 디너 참석 회신</span><small>"I will attend", 전체 답장</small></span></label></li>
           <li><label><input type="checkbox" data-id="eta"><span class="txt"><span class="due">12/3 출국 전</span><span class="what">호주 ETA, Type I 어댑터</span></span></label></li>
           <li><label><input type="checkbox" data-id="taronga"><span class="txt"><span class="due">12/5</span><span class="what"><a href="https://experiences.myrealtrip.com/products/4635097" target="_blank" rel="noopener">타롱가 입장권</a></span></span></label></li>
           <li><label><input type="checkbox" data-id="port-stephens"><span class="txt"><span class="due">12/6</span><span class="what"><a href="https://experiences.myrealtrip.com/products/3441573" target="_blank" rel="noopener">포트스테판</a>, 실속 옵션</span><small>비빔밥 점심까지면 품격</small></span></label></li>
