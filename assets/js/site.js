@@ -80,35 +80,61 @@
     if (remembered && document.getElementById(remembered)) select(remembered, false);
   });
 
-  /* ---------- food list: filter by meal slot and by kind ---------- */
+  /* ---------- food list: area tabs, kind filter, show 6 then "more" ---------- */
   var food = document.querySelector("[data-food]");
   if (food) {
-    var state = { slot: "all", tag: "all" };
-    var items = food.querySelectorAll("[data-slots]");
-    var groups = food.querySelectorAll("[data-food-group]");
-    var count = food.querySelector("[data-food-count]");
-    var apply = function () {
-      var shown = 0;
-      items.forEach(function (it) {
-        var okSlot = state.slot === "all" || (" " + it.getAttribute("data-slots") + " ").indexOf(" " + state.slot + " ") >= 0;
-        var okTag = state.tag === "all" || (" " + it.getAttribute("data-tags") + " ").indexOf(" " + state.tag + " ") >= 0;
-        it.hidden = !(okSlot && okTag);
-        if (!it.hidden) shown++;
+    var LIMIT = 6;
+    var st = { tab: (food.querySelector("[data-food-tab]") || {}).getAttribute ? food.querySelector("[data-food-tab]").getAttribute("data-food-tab") : "", tag: "all" };
+    var SLOT_TAB = { A: "namba", B: "namba", C: "kyoto", D: "kyoto", E: "umeda" };
+    var render = function () {
+      food.querySelectorAll("[data-food-tab]").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-food-tab") === st.tab ? "true" : "false"); });
+      food.querySelectorAll("[data-food-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-food-panel") !== st.tab; });
+      food.querySelectorAll("[data-food-tag]").forEach(function (b) {
+        var v = b.getAttribute("data-food-tag"), panels = b.getAttribute("data-panels");
+        b.hidden = v !== "all" && (" " + panels + " ").indexOf(" " + st.tab + " ") < 0;
+        b.setAttribute("aria-pressed", v === st.tag ? "true" : "false");
       });
-      groups.forEach(function (g) { g.hidden = !g.querySelector("[data-slots]:not([hidden])"); });
-      if (count) count.textContent = shown + "곳";
-      food.querySelectorAll("[data-food-filter]").forEach(function (b) {
-        var on = state[b.getAttribute("data-food-filter")] === b.getAttribute("data-value");
-        b.setAttribute("aria-pressed", on ? "true" : "false");
+      var panel = food.querySelector('[data-food-panel="' + st.tab + '"]');
+      if (!panel) return;
+      panel.querySelectorAll("[data-food-group]").forEach(function (g) {
+        var match = Array.prototype.filter.call(g.querySelectorAll(".dish"), function (it) {
+          return st.tag === "all" || (" " + it.getAttribute("data-tags") + " ").indexOf(" " + st.tag + " ") >= 0;
+        });
+        var open = g.getAttribute("data-open") === "1";
+        g.querySelectorAll(".dish").forEach(function (it) { it.hidden = true; });
+        match.forEach(function (it, i) { it.hidden = !open && i >= LIMIT; });
+        g.hidden = match.length === 0;
+        var more = g.querySelector("[data-more]");
+        if (more) {
+          more.hidden = match.length <= LIMIT;
+          more.textContent = open ? "접기" : "더 보기 (+" + (match.length - LIMIT) + ")";
+        }
       });
     };
-    food.querySelectorAll("[data-food-filter]").forEach(function (b) {
-      b.addEventListener("click", function () { state[b.getAttribute("data-food-filter")] = b.getAttribute("data-value"); apply(); });
+    var reset = function () { food.querySelectorAll("[data-food-group]").forEach(function (g) { g.removeAttribute("data-open"); }); };
+    food.querySelectorAll("[data-food-tab]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        st.tab = b.getAttribute("data-food-tab");
+        var cur = food.querySelector('[data-food-tag="' + st.tag + '"]');
+        if (cur && st.tag !== "all" && (" " + cur.getAttribute("data-panels") + " ").indexOf(" " + st.tab + " ") < 0) st.tag = "all";
+        reset(); render();
+      });
+    });
+    food.querySelectorAll("[data-food-tag]").forEach(function (b) {
+      b.addEventListener("click", function () { st.tag = b.getAttribute("data-food-tag"); reset(); render(); });
+    });
+    food.querySelectorAll("[data-more]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var g = b.closest("[data-food-group]"), open = g.getAttribute("data-open") === "1";
+        if (open) { g.removeAttribute("data-open"); } else { g.setAttribute("data-open", "1"); }
+        render();
+        if (open) g.scrollIntoView({ block: "start" });
+      });
     });
     document.querySelectorAll("a[data-food-slot]").forEach(function (a) {
-      a.addEventListener("click", function () { state.slot = a.getAttribute("data-food-slot"); state.tag = "all"; apply(); });
+      a.addEventListener("click", function () { st.tab = SLOT_TAB[a.getAttribute("data-food-slot")] || st.tab; st.tag = "all"; reset(); render(); });
     });
-    apply();
+    render();
   }
 
   /* ---------- checklist persistence ---------- */
