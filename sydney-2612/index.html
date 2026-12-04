@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>시드니 · 2026.12</title>
-  <meta name="description" content="2026.12.5–11 NeurIPS 시드니. 학회 사이 빈 시간마다 하나씩: 타롱가, 포트스테판, 왓슨스 베이, 맨리, 블루마운틴.">
+  <meta name="description" content="2026.12.5–11 NeurIPS 시드니. 학회 사이 빈 시간마다 하나씩: 타롱가, 포트스테판, 왓슨스 베이, 맨리, 블루마운틴. 페리 시간과 요금.">
   <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="시드니 · 2026.12">
@@ -41,6 +41,9 @@
     .howto li { margin: 3px 0; padding-left: 2px; }
     .howto li::marker { color: var(--ink-3); font-variant-numeric: tabular-nums; }
     .links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; }
+    .notes { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
+    .notes li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-2); line-height: 1.6; }
+    .notes b { font-weight: 600; color: var(--ink); }
     .checks { margin-top: 0; }
     @media (max-width: 640px) {
       .hero { padding-top: 36px; }
@@ -56,6 +59,7 @@
       <a class="brand" href="/">mimseokim</a>
       <nav class="nav" aria-label="섹션">
         <a href="#days">일정</a>
+        <a href="#pay">교통</a>
         <a href="#todo">예약</a>
       </nav>
       <button class="theme-btn" type="button" data-theme-toggle aria-label="테마 전환">☾</button>
@@ -82,14 +86,15 @@
         <ol class="days">
           <li data-syd="2026-12-05">
             <div class="d">5<small>토</small></div>
-            <div><h3>타롱가 동물원</h3><p>호텔에 짐 맡기고 페리로. 09:30–17:00.</p>
+            <div><h3>타롱가 동물원</h3><p>호텔에 짐 맡기고 페리로. 09:30–17:00. 입장권은 당일 공식 사이트에서, 온라인 AUD 51.30.</p>
               <ol class="howto">
-                <li>공항 → 호텔: Uber 25–30분, 또는 T8 공항선으로 Town Hall·Museum역. 체크인은 15시라 짐만 맡기기.</li>
+                <li>공항 → 호텔: Uber 25–30분. 체크인은 15시라 짐만 맡기기.</li>
                 <li>호텔 앞 QVB 정류장에서 경전철 L2·L3 → Circular Quay, 10분.</li>
-                <li><b>F2</b> Taronga Zoo행 페리 12분. 개찰구에 카드나 폰 태그.</li>
-                <li>선착장 앞 케이블카(Sky Safari)로 꼭대기 입구까지, 걸어 내려오며 보고 같은 선착장에서 복귀.</li>
+                <li><b>F2</b> Taronga Zoo행 페리 12분. 주말엔 매시 12·32·52분 출발.</li>
+                <li>선착장에서 아래쪽 입구까지 3분. 언덕이라 <b>Wildlife Express</b> 기차로 꼭대기까지 올라가 걸어 내려오기. 편도 AUD 5, 10:30–15:30.</li>
+                <li>복귀 F2: 17:34까지 20분 간격, 이후 17:57·18:27, <b>막배 18:57</b>.</li>
               </ol>
-              <div class="links"><a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hilton+Sydney&amp;destination=Taronga+Zoo+Wharf&amp;travelmode=transit" target="_blank" rel="noopener">호텔 → 타롱가 길찾기</a><a class="link-arrow" href="https://experiences.myrealtrip.com/products/4635097" target="_blank" rel="noopener">입장권</a></div></div>
+              <div class="links"><a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;origin=Hilton+Sydney&amp;destination=Taronga+Zoo+Wharf&amp;travelmode=transit" target="_blank" rel="noopener">호텔 → 타롱가 길찾기</a><a class="link-arrow" href="https://taronga.org.au/sydney-zoo/plan/visitor-information/ticket-prices" target="_blank" rel="noopener">공식 입장권</a><a class="link-arrow" href="https://www.klook.com/ko/activity/1784-taronga-zoo-sydney/" target="_blank" rel="noopener">Klook</a></div></div>
           </li>
           <li data-syd="2026-12-06">
             <div class="d">6<small>일</small></div>
@@ -98,12 +103,13 @@
           </li>
           <li data-syd="2026-12-07">
             <div class="d">7<small>월</small></div>
-            <div><h3>튜토리얼, 왓슨스 베이</h3><p>오후에 페리로 절벽과 등대. <b>18:50</b> Sakana 디너.</p>
+            <div><h3>튜토리얼, 왓슨스 베이</h3><p>오후에 페리로 절벽과 등대. 평일 막배가 16:15라 일찍 출발. <b>18:50</b> Sakana 디너.</p>
               <ol class="howto">
-                <li>13:30 ICC → Circular Quay, Uber 10분.</li>
-                <li><b>F9</b> Watsons Bay행 페리 20–30분. 출발 시간은 구글 지도로.</li>
-                <li>선착장 → Gap Park 절벽, 도보 5–10분 → Camp Cove 해변 → South Head 산책로로 Hornby 등대, 왕복 1시간.</li>
-                <li>17:15–17:30 페리 복귀 → Uber로 ICC 근처 → 18:50 Sakana.</li>
+                <li>13:15 ICC → Circular Quay, Uber 10분.</li>
+                <li><b>F9</b> 13:45 출발 → 14:08 왓슨스 베이. 평일 매시 15·45분.</li>
+                <li>Gap Park 절벽, 도보 5–10분 → Camp Cove 해변 → South Head 산책로로 Hornby 등대.</li>
+                <li><b>막배 16:15</b> → 16:38 Circular Quay. 그 뒤 배는 Rose Bay까지만 가니 놓치면 Uber 30분.</li>
+                <li>쉬다가 18:50 Sakana, Uber 10분.</li>
               </ol>
               <div class="links"><a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;origin=ICC+Sydney&amp;destination=Watsons+Bay+Wharf&amp;travelmode=transit" target="_blank" rel="noopener">ICC → 왓슨스 베이 길찾기</a><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Hornby+Lighthouse+Sydney" target="_blank" rel="noopener">Hornby 등대</a></div></div>
           </li>
@@ -128,11 +134,20 @@
         </ol>
       </section>
 
+      <section class="block" id="pay">
+        <div class="block-head"><h2>Getting around</h2><span>2026 요금</span></div>
+        <ul class="notes">
+          <li>Opal 카드 없이 <b>각자 카드나 폰</b>을 탈 때·내릴 때 태그. 컨택리스 Visa·Mastercard·Amex. 트래블월렛(Visa)도 될 텐데 확인은 못 했으니 다른 카드 하나 더.</li>
+          <li>페리 편도 AUD 7.35. 경전철·버스 3km까지 3.30, 주말과 비혼잡 시간 30% 할인.</li>
+          <li>하루 상한: 금·토·일 <b>AUD 9.65</b>, 월–목 19.30. 공항역 이용료는 따로.</li>
+        </ul>
+      </section>
+
       <section class="block" id="todo">
         <div class="block-head"><h2>Book</h2><span data-progress-label>0 / 0</span></div>
         <ul class="checks">
           <li><label><input type="checkbox" data-id="eta"><span class="txt"><span class="due">12/3 출국 전</span><span class="what">호주 ETA, Type I 어댑터</span></span></label></li>
-          <li><label><input type="checkbox" data-id="taronga"><span class="txt"><span class="due">12/5</span><span class="what"><a href="https://experiences.myrealtrip.com/products/4635097" target="_blank" rel="noopener">타롱가 입장권</a></span></span></label></li>
+          <li><label><input type="checkbox" data-id="taronga"><span class="txt"><span class="due">12/5 당일</span><span class="what"><a href="https://taronga.org.au/sydney-zoo/plan/visitor-information/ticket-prices" target="_blank" rel="noopener">타롱가 입장권</a>, 공식 사이트</span><small>온라인 AUD 51.30, 현장 57</small></span></label></li>
           <li><label><input type="checkbox" data-id="port-stephens"><span class="txt"><span class="due">12/6</span><span class="what"><a href="https://experiences.myrealtrip.com/products/3441573" target="_blank" rel="noopener">포트스테판</a>, 실속 옵션</span><small>비빔밥 점심까지면 품격</small></span></label></li>
           <li><label><input type="checkbox" data-id="kayak"><span class="txt"><span class="due">12/9</span><span class="what"><a href="https://experiences.myrealtrip.com/products/5840734" target="_blank" rel="noopener">맨리 코브 카약</a>, 오전 세션</span></span></label></li>
           <li><label><input type="checkbox" data-id="sig"><span class="txt"><span class="due">12/9 전</span><span class="what">SIG에 식단 메일, Uber 바우처 요청</span></span></label></li>
